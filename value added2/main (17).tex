@@ -1,0 +1,183 @@
+\documentclass[13pt]{article}
+\usepackage[a3paper,landscape,margin=0.7cm]{geometry}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage{enumitem}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\columnsep}{0.3cm}
+\definecolor{navy}{RGB}{25,48,82}
+\definecolor{blue}{RGB}{48,104,165}
+\definecolor{lightblue}{RGB}{232,242,252}
+\definecolor{purple}{RGB}{106,76,147}
+\definecolor{lightpurple}{RGB}{244,238,252}
+\definecolor{teal}{RGB}{30,130,130}
+\definecolor{lightteal}{RGB}{232,248,246}
+\definecolor{grey}{RGB}{245,246,248}
+\newtcolorbox{mybox}[2]{
+colback=#1,
+colframe=#2,
+arc=2mm,
+boxrule=3pt,
+left=2mm,
+right=2mm,
+top=1mm,
+bottom=1mm}
+\newcommand{\heading}[1]{
+{\large\bfseries\color{navy} #1}
+\par\vspace{2mm}}
+\setlist[itemize]{
+leftmargin=4mm,
+itemsep=0.5mm,
+topsep=0.5mm,
+parsep=0mm}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{navy}
+SFA-IoT: Segment-to-Flow Aligned Adversarial Defense
+for Interpretable IoT Device Identification}
+\vspace{2mm}
+{\large\bfseries Sanjana Paliwal}
+PRN: 26070521096
+Symbiosis Institute of Technology, Nagpur
+Symbiosis International (Deemed University), India
+\end{center}
+\vspace{1mm}
+\hrule
+\vspace{2mm}
+\begin{multicols}{3}
+\begin{mybox}{lightblue}{blue}
+\heading{Abstract}
+IoT devices generate network traffic that can help identify
+individual devices. However, machine-learning models may
+become less reliable when traffic patterns change.
+SFA-IoT connects traffic segments with flow-level information
+to support reliable device identification and make model
+decisions easier to understand.
+\end{mybox}
+\vspace{2mm}
+\begin{mybox}{lightpurple}{purple}
+\heading{1. Introduction \& Motivation}
+\begin{itemize}
+\item IoT devices like cameras, sensors and wearables are growing.
+\item Network patterns help identify different devices.
+\item Changing traffic can affect model predictions.
+\item Reliable identification is important.
+\end{itemize}
+\end{mybox}
+\vspace{2mm}
+\begin{mybox}{lightteal}{teal}
+\heading{2. Existing Problem}
+\begin{itemize}
+\item Classifiers may lose accuracy when traffic changes.
+\item Modified traffic can confuse models.
+\item Different time windows show different patterns.
+\item Understanding model decisions can be difficult.
+\end{itemize}
+\end{mybox}
+\vspace{2mm}
+\begin{mybox}{lightblue}{blue}
+\heading{3. Objectives}
+\begin{itemize}
+\item Improve IoT device identification.
+\item Reduce the effect of modified traffic.
+\item Connect segments with flow information.
+\item Make predictions easier to understand.
+\item Compare different machine-learning models.
+\end{itemize}
+\end{mybox}
+\columnbreak
+\begin{mybox}{lightpurple}{purple}
+\heading{4. How SFA-IoT Works}
+\begin{itemize}
+\item Traffic is studied using segments and flows.
+\item Selected features represent network behaviour.
+\item A generator creates modified traffic examples.
+\item A discriminator checks traffic patterns.
+\item The model predicts the IoT device.
+\end{itemize}
+\end{mybox}
+\vspace{2mm}
+\begin{center}
+    \includegraphics[width=0.9\linewidth]{table.jpg}
+\end{center}
+\vspace{1mm}
+\begin{mybox}{lightteal}{teal}
+\heading{5. Dataset \& Experimental Setup}
+\begin{itemize}
+\item Dataset: UNSW IoT Traffic Dataset
+\item Models: DNN, SVM, XGBoost, Decision Tree
+\item Time windows: 60, 30, 15 and 5 minutes
+\item Testing: FGSM and PGD
+\item Explanation tools: SHAP and LIME
+\end{itemize}
+\end{mybox}
+\vspace{2mm}
+\begin{mybox}{lightblue}{blue}
+\heading{6. Main Features Used}
+\begin{itemize}
+\item Average data transferred
+\item Communication timing and duration
+\item Data transfer rate
+\item DNS request interval
+\item NTP communication interval
+\end{itemize}
+\end{mybox}
+\columnbreak
+\begin{mybox}{lightpurple}{purple}
+\heading{7. Experimental Analysis}
+\begin{itemize}
+\item Evaluate different machine-learning models.
+\item Study the effect of modified traffic.
+\item Compare different time windows.
+\item Identify important network features.
+\item Observe model performance.
+\end{itemize}
+\end{mybox}
+\vspace{2mm}
+\begin{mybox}{lightteal}{teal}
+\heading{8. Key Contributions}
+\begin{itemize}
+\item Segment-to-flow aligned approach.
+\item Evaluation under modified traffic.
+\item Comparison of multiple classifiers.
+\item Feature-based model explanations.
+\item Focus on reliable predictions.
+\end{itemize}
+\end{mybox}
+\vspace{2mm}
+\begin{mybox}{lightblue}{blue}
+\heading{9. Results \& Observations}
+\begin{itemize}
+\item Modified traffic may affect identification accuracy.
+\item Results can vary across models and time windows.
+\item Network features help identify device behaviour.
+\item SHAP and LIME explain model predictions.
+\end{itemize}
+\textbf{Note:} Actual performance values should be
+added after completing the experiments.
+\end{mybox}
+\vspace{2mm}
+\begin{mybox}{lightpurple}{purple}
+\heading{10. Conclusion}
+SFA-IoT focuses on reliable and understandable
+IoT device identification when traffic changes.
+It combines traffic alignment, machine learning,
+adversarial testing and feature explanations.
+Further testing can help evaluate its practical use.
+\end{mybox}
+\vspace{2mm}
+\begin{mybox}{grey}{navy}
+\heading{References}
+\begin{enumerate}[leftmargin=4mm,itemsep=0.5mm]
+\item UNSW IoT Dataset and related research.
+\item Goodfellow et al. -- FGSM.
+\item Madry et al. -- PGD.
+\item Lundberg and Lee -- SHAP.
+\item Ribeiro et al. -- LIME.
+\end{enumerate}
+\end{mybox}
+\end{multicols}
+\end{document}
