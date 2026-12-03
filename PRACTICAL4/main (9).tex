@@ -1,0 +1,104 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage{amsmath}
+\usepackage{fancyhdr}
+\title{\textbf{Practical No. 4}\\
+Using Mathematical Equations and Expressions}
+\author{Sanjana Paliwal}
+\date{}
+\pagenumbering{gobble}
+\begin{document}
+\maketitle
+\pagestyle{fancy}
+\fancyhead[R]{Practical No.4}
+\fancyfoot[R]{26070521096 Sanjana Paliwal}
+\section{Inline Mode example}
+\begin{math}
+E=mc^2
+\end{math}
+is written in a paragraph using inline math mode---as is
+$E=mc^2$, and so too is \(E=m^2\).
+\vspace{1cm}
+\section{Display Mode example}
+Formula for mass-energy equivalence is
+\[E=mc^2\]
+For ($c=1$), the formula expresses the identity
+\begin{equation}
+E=m
+\end{equation}
+\vspace{1cm}
+\section{Pythagorean Theorem}
+Pythagorean theorem is given by \(x^2+y^2=z^2\)
+for \(n>2\):
+\[x^n+y^n=z^n\]
+\section{Square Root Expressions}
+A simple math expression \(\sqrt{x^2+1}\) is written using inline
+\begin{math}
+\sqrt{x^2+1}
+\end{math}
+The same expression can also be written using another command.
+This is a simple math expression without numbering
+\(\sqrt{x^2+1}\)
+separated from text, written using display mode.
+\begin{displaymath}
+\sqrt{x^2+1}
+\end{displaymath}
+... and this:
+\begin{equation*}
+\sqrt{x^2+1}
+\end{equation*}
+\section{Complex Equations}
+Subscripts in math mode are written as $a_b$ and
+superscripts are written as $a^b$. These can be
+combined to write expressions such as:
+\[
+T_{i_1,i_2,\ldots,i_n}^{j_1,j_2,\ldots,j_n}
+\]
+We write integrals using $\int$ and fractions using
+$\frac{a}{b}$. Limits are placed on integrals using
+superscripts and subscripts:
+\[
+\int_0^1 \frac{dx}{e^x}
+=
+\frac{e-1}{e}
+\]
+Uppercase Greek letters are written as
+$\Omega$ and $\Delta$.
+Uppercase Greek letters are written as
+$\Omega$ and $\Delta$.
+\vspace{0.5cm}
+\section{Quadratic Formula}
+\[
+x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}
+\]
+\section{Definite Integral}
+\[
+7\left(\pi+\int_0^1
+\frac{x^4(1-x)^4}{1+x^2}\,dx\right)=22
+\]
+\section{Limits and Derivatives}
+The derivative of a function can be expressed
+using a limit:
+\[
+\frac{df}{dx}
+=
+\lim_{h\to 0}
+\frac{f(x+h)-f(x)}{h}
+\]
+A simple derivative example is:
+\[
+\frac{d}{dx}(x^3)=3x^2
+\]
+\section{Conclusion}
+In this practical, we learned how to write mathematical
+equations and expressions using LaTeX. We used inline and
+display modes, fractions, square roots, subscripts,
+superscripts, integrals, limits, and derivatives.
+This practical helped us understand how to write
+mathematical expressions in a proper format.
+\vspace{1cm}
+\begin{flushright}
+\textbf{Submitted by:}\\
+Sanjana Paliwal\\
+PRN: 26070521096
+\end{flushright}
+\end{document}
