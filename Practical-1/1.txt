@@ -1,0 +1,203 @@
+\documentclass[12pt]{article}
+
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\usepackage{setspace}
+\onehalfspacing
+
+\begin{document}
+
+\begin{center}
+    \textbf{\Large Practical 1}\\[0.5cm]
+    \textbf{\LARGE Exercise and Its Importance}
+\end{center}
+\section{Introduction}
+
+Exercise is an important part of a healthy and active lifestyle. It is a physical
+activity that helps keep our body strong and our mind fresh. Exercise includes
+activities such as walking, running, cycling, swimming, stretching, and playing
+sports.
+
+In today's busy life, many people spend a lot of time sitting, studying, working
+on computers, or using mobile phones. Because of this, regular exercise has become
+very important. Even simple physical activities performed regularly can help a
+person stay active and healthy.
+
+Exercise does not always mean going to a gym or doing difficult workouts. Simple
+activities such as walking, climbing stairs, cycling, or playing a sport can also
+be useful forms of exercise.
+
+\section{Types of Exercise}
+
+There are many different types of exercises. Each type of exercise provides
+different benefits to the body.
+
+\subsection{Walking}
+
+Walking is one of the simplest forms of exercise. It does not require expensive
+equipment and can be done almost anywhere. Regular walking can improve fitness
+and help a person remain active.
+
+A person can start with a short walk and slowly increase the distance and time.
+Walking can also be a good activity for beginners.
+
+\subsection{Running}
+
+Running is a popular form of exercise. It helps improve stamina and keeps the body
+active. Running can be done outdoors or on a treadmill.
+
+People should start running slowly and increase their speed gradually. Wearing
+comfortable shoes can also make running safer and more comfortable.
+
+\subsection{Cycling}
+
+Cycling is another useful form of exercise. It helps strengthen the legs and can
+improve overall fitness. Cycling can also be used as a means of transportation.
+
+Cycling can be an enjoyable activity when done alone or with friends. It also
+allows people to spend time outdoors.
+
+\subsection{Swimming}
+
+Swimming is a full-body exercise. It involves many muscles of the body and can
+help improve strength and endurance.
+
+Swimming can also be a relaxing activity. It should always be performed in a
+safe environment and with proper supervision when required.
+
+\section{Benefits of Exercise}
+
+Regular exercise provides many physical and mental benefits.
+
+\subsection{Physical Benefits}
+
+Exercise helps improve the physical condition of the body. It can strengthen
+muscles and bones and improve stamina.
+
+Some important physical benefits of exercise are:
+
+\begin{itemize}
+    \item Improves physical fitness
+    \item Strengthens muscles
+    \item Improves stamina
+    \item Helps maintain a healthy body weight
+    \item Improves blood circulation
+    \item Keeps the body active
+\end{itemize}
+
+Regular physical activity can also make everyday activities easier and help a
+person feel more energetic.
+
+\subsection{Mental Benefits}
+
+Exercise is not only good for the body but also for the mind. Physical activity
+can help reduce stress and improve mood.
+
+After exercising, many people feel relaxed and energetic. Exercise can also help
+improve concentration and make it easier to focus on daily activities.
+
+\subsection{Better Sleep}
+
+Regular exercise can support better sleep. People who stay physically active may
+find it easier to maintain a regular sleeping routine.
+
+Good sleep is important because it gives the body and mind enough time to rest
+and recover.
+
+\section{Exercise for Students}
+
+Exercise is especially important for students. Students spend many hours attending
+classes, studying, reading, and using computers.
+
+Regular physical activity can help students remain active and refreshed. It can
+also provide a healthy break from long periods of studying.
+
+\subsection{Improved Concentration}
+
+Exercise can help students feel more energetic and focused. A short walk or some
+simple stretching between study sessions can help reduce tiredness.
+
+Students who maintain a balance between studying and physical activity can develop
+healthy habits for the future.
+
+\subsection{Stress Reduction}
+
+Students may experience stress because of examinations, assignments, projects,
+and other responsibilities. Exercise can be one way to manage everyday stress.
+
+Activities such as walking, cycling, running, or playing sports can provide a
+healthy break from academic work.
+
+\section{Daily Exercise Routine}
+
+A person does not need to spend many hours exercising. A simple daily routine can
+help a person stay active.
+
+For example, a basic routine may include:
+
+\begin{enumerate}
+    \item Walking for 15 to 30 minutes.
+    \item Doing simple stretching exercises.
+    \item Taking short walking breaks during the day.
+    \item Playing a sport or doing another physical activity.
+    \item Getting enough rest after exercise.
+\end{enumerate}
+
+The exercise routine should depend on a person's age, fitness level, and individual
+needs. Beginners should start slowly and increase activity gradually.
+
+\section{Safety During Exercise}
+
+Safety is an important part of physical activity. People should exercise according
+to their abilities and avoid doing too much exercise suddenly.
+
+Some basic safety tips are:
+
+\begin{itemize}
+    \item Start with a warm-up.
+    \item Wear comfortable clothes and suitable shoes.
+    \item Drink enough water.
+    \item Exercise according to your fitness level.
+    \item Take breaks when necessary.
+    \item Stop exercising if you feel unwell.
+\end{itemize}
+
+Following simple safety rules can make exercise more comfortable and enjoyable.
+
+\section{Exercise and Healthy Lifestyle}
+
+Exercise is only one part of a healthy lifestyle. A healthy lifestyle also includes
+eating nutritious food, getting enough sleep, drinking water, and maintaining good
+daily habits.
+
+A person can include simple physical activities in their daily routine. For
+example, a student can walk or cycle regularly, take breaks while studying, and
+spend some time playing outdoor games.
+
+A combination of regular exercise and healthy habits can help a person feel more
+active and energetic.
+
+\section{Conclusion}
+
+Exercise is an important part of a healthy life. It helps improve physical fitness,
+mental well-being, concentration, and energy levels.
+
+There are many types of exercise, including walking, running, cycling, swimming,
+stretching, and sports. A person can choose an activity according to their
+interest and fitness level.
+
+Exercise does not have to be complicated or expensive. Even simple activities
+performed regularly can make a positive difference. Therefore, everyone should
+try to include some form of physical activity in their daily routine.
+
+Thus we have successfully implemented document using section,subsection and text formating
+\vspace{1cm}
+
+\begin{center}
+\textbf{Submitted By}\\
+Sanjana Paliwal\\
+PRN: 26070521096
+\end{center}
+
+\end{document}
