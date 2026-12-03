@@ -1,0 +1,269 @@
+%Version 3.1 December 2024
+% See section 11 of the User Manual for version history
+%%\documentclass[pdflatex,sn-nature]{sn-jnl}% Style for submissions to Nature Portfolio journals
+%%\documentclass[pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}% Math and Physical Sciences Numbered Reference Style
+%%\documentclass[pdflatex,sn-mathphys-ay]{sn-jnl}% Math and Physical Sciences Author Year Reference Style
+%%\documentclass[pdflatex,sn-aps]{sn-jnl}% American Physical Society (APS) Reference Style
+%%\documentclass[pdflatex,sn-vancouver-num]{sn-jnl}% Vancouver Numbered Reference Style
+%%\documentclass[pdflatex,sn-vancouver-ay]{sn-jnl}% Vancouver Author Year Reference Style
+%%<additional latex packages if required can be included here>
+\usepackage{graphicx}%
+\usepackage{multirow}%1
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{amsthm}%
+\usepackage{mathrsfs}%
+\usepackage[title]{appendix}%
+\usepackage{xcolor}%
+\usepackage{textcomp}%
+\usepackage{manyfoot}%
+\usepackage{booktabs}%
+\usepackage{algorithm}%
+\usepackage{algorithmicx}%
+\usepackage{algpseudocode}%
+\usepackage{listings}%
+%% as per the requirement new theorem styles can be included as shown below
+\theoremstyle{thmstyleone}%
+\newtheorem{theorem}{Theorem}%  meant for continuous numbers
+%%\newtheorem{theorem}{Theorem}[section]% meant for sectionwise numbers
+%% optional argument [theorem] produces theorem numbering sequence instead of independent numbers for Proposition
+\newtheorem{proposition}[theorem]{Proposition}% 
+%%\newtheorem{proposition}{Proposition}% to get separate numbers for theorem and proposition etc.
+\theoremstyle{thmstyletwo}%
+\newtheorem{example}{Example}%
+\newtheorem{remark}{Remark}%
+\theoremstyle{thmstylethree}%
+\newtheorem{definition}{Definition}%
+\raggedbottom
+%%\unnumbered% uncomment this for unnumbered level heads
+\begin{document}
+\title{SFA-IoT: segment-to-flow
+aligned adversarial defense
+for interpretable IoT device
+identification}
+\author[1]{\fnm{Sanjana Paliwal} \Paliwal}\
+\author[2]{\fnm{Devanshi Sheth} \sur{Author}}\
+\author[3]{\fnm{Tejasvi Patel} \sur{Author}}\
+\affil[1]{\orgdiv{Symboisis International University}, \state{Pune}, \country{India}}
+\affil[2]{\orgdiv{Symboisis International University}, \state{Nagpur}, \country{India}}
+\affil[3]{\orgdiv{ University of Delhi}, \state{Delhi}, \country{India}}
+\abstract{Existing ML-based IoT device identification models achieve strong performance on clean data but
+degrade substantially when even small adversarial perturbations are introduced. Moreover, these models offer limited insight into the reasons behind such failures. To address these limitations, we propose SFA-IoT, an adversarial purification framework for IoT device identification. Specifically, SFAIoT leverages an empirical property observed in IoT traffic, in which adversarial perturbations tend to concentrate in short protocol-event regions rather than being uniformly distributed across the entire flow. Based on this observation, SFA-IoT enforces segment-to-flow alignment using a frozen expert
+identifier and dual identity constraints at both the feature and embedding levels. We evaluate four representative classifiers, namely DNN, SVM, XGBoost, and Decision Tree, under white-box attacks,including FGSM and PGD, as well as black-box transfer attacks. Experiments on the UNSW IoT dataset across four temporal resolutions show that FGSM and PGD attacks reduce accuracy by up to 92%,
+while SFA-IoT restores 9-40% accuracy in a single forward pass, with a peak improvement of 58.6% on decision trees. Finally, SHAP and LIME diagnostics   are used not only for explanation but also to guide the defense architecture, showing that interpretability and adversarial robustness can serve as
+complementary objectives.
+ }
+\maketitle
+\section{Introduction}\label{sec1}
+The development of the Internet and hardware technology has enabled the Internet of Things (IoT) and a plethora of new applications. Such is its efficacy that IoT device numbers are expected to reach the tens of billions
+within the next decade, and its economic impact is expected to be in the trillions of U.S. dollars, according to
+a Congressional Research report1
+. With the widespread use of IoT devices, the potential risks they pose have
+become evident after several high-profile attacks. The Mirai malware-based IoT botnet brought down much of
+the Internet in the U.S. and Europe in a DDoS attack2
+. According to a report3
+, the financial loss from IoT attacks
+was estimated at about USD 20 billion in 2021. To tackle these security challenges, network administrators must
+monitor all devices within the network and ensure they operate normally. As such, identifying the connected
+devices is the first step in inventorying them to determine their models, software versions, and computational
+capabilities, thereby enabling the application of appropriate security and QoS policies. IoT device identification
+systems not only improve security by allowing network administrators to have a visual of connected devices, but
+they can also prevent privacy leakage. Identifying IoT devices can prevent malicious actors from spoofing devices
+to steal data or inject illegitimate information. Identifying devices in IoT systems poses challenges due to the
+heterogeneity of IoT devices, which include devices with varying capabilities, such as mobile phones, cameras,
+and wearables. IoT devices are portable and support multiple protocols (e.g., Wi-Fi, 4G, 5G, Bluetooth, Zigbee).
+IoT networks comprise a significantly large number of devices, and manually adding or removing devices lacks
+scalability, particularly given the rapidly evolving trend of employees bringing their own IoT devices to the
+workplace4
+.
+\section{Motivation}\label{sec3}
+Recent advances in ML and DL have significantly improved the performance of IoT device identification systems
+by leveraging statistical traffic features, and integrating these learning-based models has proven an effective tool
+for improving both the efficiency and accuracy of such systems. However, these models are known to be highly
+vulnerable to adversarial examples, engineered inputs that force the models to misclassify IoT devices5
+. While
+adversarial attacks and defenses have been studied extensively in computer vision and general cybersecurity
+contexts, their impact on IoT traffic-based device fingerprinting remains underexplored, and no customized
+adversarial defense has been proposed specifically for IoT device identification. Compounding this vulnerability,
+the decision-making processes of existing IoT device identification systems are largely opaque. This limits
+cybersecurity experts’ ability to diagnose model failures and understand which traffic features are being
+exploited or suppressed during an attack. Without such identifying capability, designing defenses that address
+the actual source of adversarial vulnerability becomes very challenging. These two shortcomings, namely the
+lack of adversarial robustness and the absence of defenses informed by model interpretability, are what motivate
+this work.
+\section{Related work}\label{sec3}
+\subsection{IoT device identification}\label{subsec2}
+The literature on ML-based IoT device identification, when organized around the model workflow, reveals
+recurring patterns across data gathering, feature engineering, and classification. Data gathering methods fall into
+either active or passive modes. Active approaches identify devices quickly but are more intrusive, while passive
+methods analyze network traffic without sending probes, making them more appropriate for IoT environments
+where devices are heterogeneous and resource-constrained. Due to these constraints, passive traffic-based
+methods have become the more widely adopted approach. Network flow statistics represent the most commonly
+used feature set for device identification. Features such as bytes exchanged, flow duration, flow rate, and protocol
+query intervals have been shown to produce stable behavioral patterns that can distinguish between device
+types6–9
+. Some studies also use DNS-based identification of packet payloads, while a smaller number rely on
+hardware fingerprints for more granular device-level identification. Classification approaches vary across the
+literature. Tree-based models such as RF and XGBoost tend to achieve high accuracy on tabular features, while
+deep neural networks offer more flexible feature learning10–12. Recent work has advanced IoT traffic classification
+through time-distributed feature learning13, dual-mode hybrid neural networks that capture both spatial and
+sequential traffic patterns14, and graph convolutional approaches for intrusion detection in label-limited IoT
+settings15. Lightweight architectures designed for low-configuration deployment have also been proposed to
+address the computational constraints of edge IoT environments16, and multi-task deep learning frameworks
+enable joint malware detection and device identification through behavioral traffic analysis17.
+Despite these advances, the overwhelming majority of IoT identification studies focus on clean-data
+performance without evaluating robustness under adversarial conditions. A summary of representative MLbased identification systems is provided in Table 1, which illustrates that high accuracy on clean data does not
+imply resilience to perturbations. This gap motivates the adversarial evaluation conducted in the present work.
+\subsubsection{Adversarial machine learning in IoT networks}\label{subsec2}
+Adversarial machine learning involves introducing carefully computed perturbations to input data in order to
+induce misclassification in otherwise accurate models. Formally, given a classifier C and an input I such that I is
+always correctly classified, an adversarial example E is an input indistinguishable from I but misclassified by C.
+Adversarial attacks on IoT identification systems have been studied in both white-box settings, where the
+attacker has full access to the model parameters and gradients19–22, and black-box settings, where the attacker
+operates without direct model access18,23. In white-box conditions, gradient-based attacks such as FGSM and
+PGD have been shown to dramatically reduce identification accuracy. In black-box conditions, transfer attacks
+where adversarial examples crafted against one model are applied to a different target model have demonstrated
+substantial cross-model effectiveness.
+The severity of these threats is well documented. Adversarial attacks on payload-based IoT identification
+systems have achieved near-total evasion success rates18, while perturbations from an insider perspective can
+exploit feature-level knowledge to degrade identification accuracy24. IoTGAN uses generative adversarial
+networks to camouflage IoT traffic against ML-based identification, reducing model accuracy from 98 to 10%25. 
+Importantly, no customized adversarial defense has been proposed specifically for IoT device identification7. A critical gap this work addresses. In the broader network management literature, adversarial threats to MLbased intrusion detection have received growing attention. Authors in 26 propose realistic domain constraints for adversarial network traffic perturbations, finding that adversarial training enhances robustness against
+unconstrained attacks while providing only partial resilience against constrained variants. These findings
+determine the practical constraints within which adversarial IoT traffic perturbations operate and directly
+inform the threat model adopted in this work.
+Beyond IoT and network traffic context, adversarial robustness has been a central concern in other ML
+research areas, such as remote-sensing image classification and object detection. These are the areas where ML
+excels due to it’s detection properties. Knowledge-distillation approaches compress a robust teacher’s behavior
+into a deployable student through cross modal frameworks27 or symmetrical learning and transfer designs28.
+Quantitative-regularization approaches modify the loss landscape of vision transformers to penalize sensitivity
+to perturbation29. Causal feature alignment approaches enforce invariance of decision-relevant features
+across distributional shifts in object detection pipelines30. While the input modality, feature engineering, and
+perturbation budget of these works differ structurally from the tabular network flow settings addressed in our
+work, they share the underlying goal of building defenses that retain robustness across realistic distributional
+shifts. SFA-IoT addresses the problem of IoT traffic, replacing spatial alignment with temporal segment-to-flow
+alignment and replacing pixel-domain perturbation budgets with per-feature traffic constraints, as defined in
+the next section.
+\section{Equations}\label{sec4}
+\[
+1.\quad P = V \times I
+\]
+\[
+2.\quad E = P \times t
+\]
+\[
+3.\quad R = \frac{V}{I}
+\]
+\[
+4.\quad f = \frac{1}{T}
+\]
+\[
+5.\quad D = \frac{c \times t}{2}
+\]
+\[
+6.\quad \text{SNR} = \frac{P_s}{P_n}
+\]
+\[
+7.\quad \eta = \frac{P_{\text{out}}}{P_{\text{in}}} \times 100
+\]
+\[
+8.\quad L = \frac{N}{B}
+\]
+\begin{table}[h]
+\centering
+\caption{Comparison of ML-based IoT detection systems.}
+\label{tab:comparison}
+\begin{tabular}{|c|c|l|l|l|l|}
+\hline
+Study & Year & Algorithms & Features & Classes & Acc. (\%) \\
+\hline
+6  & 2025 & CNN, XGBoost & Network statistics and flow & Categories & 99.2 \\
+7  & 2024 & LightGBM, XGBoost, DT, RF & Network statistics & Categories & 97.00 \\
+8  & 2023 & LSTM & Time-series, HW fingerprint & Categories & 97.00 (F1) \\
+9  & 2023 & FFN & Network statistics & Type & 98.09 \\
+10 & 2023 & NV, DT, RF, KNN, GB & Network flow & Type & 99.60 \\
+11 & 2022 & SVM, DNN, RNN, LSTM & Network flow & Categories & 95.00 \\
+12 & 2022 & CNN & Network statistics and time-series & Categories & 99.00 \\
+18 & 2023 & DNN, SVM, RF, LR & Network flow & Type/ID & 80 \\
+\hline
+\end{tabular}
+\end{table}
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{table.jpg}
+\caption{Internet of Things (IoT) and Its Applications}
+\label{fig:iot}
+\end{figure}
+\section{Contribution}
+1. A robustness evaluation specifically designed for IoT device identification covering four classifier types,
+namely DNN, SVM, XGBoost, and DT across four time-window resolutions. We also test both white-box
+and transfer attacks under clearly defined perturbation constraints.
+2. An XAI-based analysis using SHAP and LIME that connects attack success to shifts in feature attributions,
+these findings to inform specific recommendations for improving model robustness.
+3. SFA-IoT, a lightweight purification framework that processes adversarially perturbed IoT traffic in a single
+pass and restores its local temporal consistency through segment-wise refinement. The framework is guided
+by a fixed expert identifier and uses two identity constraints to ensure the purified traffic remains consistent
+with original device behavior.
+4. Comprehensive experiments demonstrating that SFA-IoT recovers accuracy by up to 40% across models and
+attack types, establishing a path toward transparent and resilient IoT security systems.
+\section{Problem definition}
+In this section, we define the IoT device identification problem and the adversarial threat model that motivates the proposed defense framework.
+\subsection{IoT device identification}
+Let X denote the feature space of network flow statistics extracted from IoT traffic, and let Y = y1,y2, ..., yK
+observed traffic flow x in X to a device identity label y in Y. In this work, each flow x is represented by five statistical
+features computed over a fixed time window namely, average flow volume, average flow duration, average flow
+rate, DNS query interval, and NTP query interval44. See Table 1 in the supplementary file for definitions of the
+terms. Four time-window resolutions are used, corresponding to 60, 30, 15, and 5 min, allowing the evaluation
+of identification performance across different levels of time granularity
+\section{SFA-IoT framework}
+\subsection{Overview}
+SFA-IoT is a generative purification framework designed to restore device identity from adversarially perturbed
+IoT traffic flows. The framework learns a single-pass generator that converts an incoming perturbed flow into a
+cleaned version while preserving its device-specific behavioral fingerprint. The design of SFA-IoT is motivated
+by the observation that adversarial perturbations in IoT traffic are not spread evenly across the temporal
+structure of a flow. Rather, perturbations tend to concentrate on specific protocol phases such as telemetry
+bursts and DNS or MQTT exchanges44, causing larger distortions in those regions while leaving quieter intervals
+relatively unchanged. This uneven pattern disrupts the natural internal consistency of IoT flows and addressing
+this disruption is the central goal of SFA-IoT. As shown in Fig. 1, the framework consists of a generator, a
+discriminator used only during training, and a frozen expert identifier. During training, the generator is
+optimized simultaneously toward three objectives: traffic realism as enforced by the discriminator, device
+identity preservation as enforced by the frozen expert, and local temporal consistency as enforced by segmentto-flow alignment. At inference, only the generator is deployed. Each input flow is purified by the generator and
+then either classified through cosine similarity matching on the purified representation, or rejected when the L2
+deviation between the input and purified flow exceeds a threshold indicating likely adversarial manipulation.
+\subsection{Empirical motiviation: segment consistency under attack
+}
+To quantify the disruption caused by adversarial perturbations to the temporal structure of IoT flows, we divide
+each flow into overlapping segments using a frozen expert identifier and compute cosine similarities among
+segments and between each segment and the full flow representation. Under clean conditions, IoT flows exhibit
+strong internal consistency. Under FGSM attack, lower-tail percentiles drop by 43–49% while upper percentiles
+are affected by only 10–23%, confirming the concentrated and uneven nature of adversarial distortion. These
+findings, summarized in Table 5, directly motivate the segment-to-flow alignment mechanism at the core of
+SFA-IoT.
+\section{Result}
+SFA-IoT is an adversarial purification framework published in Scientific Reports (June 2026) that defends machine learning IoT device identification models against adversarial perturbations while improving interpretability. It targets perturbations concentrated in short protocol-event regions using segment-to-flow alignment and dual identity constraints.
+In experiments on the UNSW IoT dataset, SFA-IoT restores 
+\section{Conclusion}
+Adversarial attacks degrade ML-based IoT device classifiers’ performance and destabilize feature attributes that
+make the models interpretable. The proposed SFA-IoT framework addresses both of these problems. It restores
+the local temporal consistency of a perturbed flow and preserves the identity of the original device. It does this by
+aligning segment embeddings using a frozen expert identifier and applying two identity constraints and is able
+to recover 9-40% of accuracy in a single forward pass. The following are possible future research directions: (i)
+evaluation of additional datasets (IoT-23, N-BaIoT, etc.) and feature sets to test cross-dataset generalization, and
+(ii) adaptive adversaries that are aware of the purifier’s architecture that can craft segment-aware perturbations
+to test the purifier’s capabilitie
+\begin{thebibliography}{99}
+\bibitem{ref1}
+    Figliola, P. M. The Internet of Things (IoT): An Overview. \url{https://crsreports.congress.gov/product/pdf/IF/IF11239} (2020).
+    \bibitem{ref2}
+    Bertino, E. \& Islam, N. Botnets and internet of things security. Computer 50, 76–79. \url{https://doi.org/10.1109/MC.2017.62} (2017).
+    \bibitem{ref3}
+    El Houda, Z. A., Brik, B. \& Senouci, S.-M. A novel IoT-based explainable deep learning framework for intrusion detection systems.
+    IEEE Internet Things Mag. 5, 20–23. \url{https://doi.org/10.1109/IOTM.005.2200028} (2022).
+    \bibitem{ref4}
+    Hussain, M., Pal, S., Jadidi, Z., Foo, E.\& Kanhere, S. Federated zero trust architecture using artificial intelligence. IEEE Wirel.
+    Commun. 31, 30–35. \url{https://doi.org/10.1109/MWC.001.2300405} (2024).
+    \bibitem{ref5}
+    Usama, M., Qadir, J., Al-Fuqaha, A. \& Hamdi, M. The adversarial machine learning conundrum: Can the insecurity of ML Become
+    the Achilles’ heel of cognitive networks?. IEEE Netw. 34, 196–203. \url{https://doi.org/10.1109/MNET.001.1900197 } (2020).
+    \end{thebibliography}
+    \end{document}
