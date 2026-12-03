@@ -1,0 +1,136 @@
+\documentclass{article}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{Sanjana Paliwal}
+\fancyfoot[C]{\thepage}
+\begin{document}
+\title{\LARGE \textbf{SFA-IoT: Segment-to-Flow Aligned Adversarial Defense for Interpretable IoT Device Identification}\\[0.3cm]
+\large 26070521096}
+\date{}
+\maketitle
+\thispagestyle{empty}
+\newpage
+\tableofcontents
+\newpage
+\section{Introduction}
+The Internet of Things (IoT) connects different devices such as smart cameras, speakers, sensors, smart plugs, and other electronic equipment through networks. These devices communicate and share information, making everyday activities easier and supporting modern industries.
+As the number of IoT devices increases, network security becomes more important. Identifying which devices are connected to a network helps administrators monitor them, manage their activities, and protect the network from unauthorized devices.
+Machine Learning (ML) is commonly used for IoT device identification. However, these models can be affected by adversarial attacks. Such attacks make small changes to network traffic that may cause a machine learning model to incorrectly identify a device.
+\subsection{Motivation}
+Machine learning models can identify IoT devices accurately under normal conditions. However, their performance may decrease when the network traffic is modified through adversarial attacks.
+The main motivation of this research is to improve both the reliability and understanding of IoT identification systems. The proposed framework uses explainability techniques to study model behavior and uses these findings to design a better defense.
+\subsection{Objectives}
+The main objectives of the research are:
+\begin{itemize}
+    \item To study the effect of adversarial attacks on IoT device identification.
+    \item To evaluate different machine learning classifiers.
+    \item To understand the changes in important network features during attacks.
+    \item To use SHAP and LIME for understanding model predictions.
+\end{itemize}
+\section{Related Work}
+IoT device identification has been studied using different machine learning approaches. Many existing systems use network traffic statistics to identify devices based on their communication behavior.
+Machine learning models such as Random Forest, XGBoost, Support Vector Machine (SVM), Decision Tree, and Deep Neural Networks are used for classification.
+SFA-IoT combines device identification, adversarial robustness, explainable AI, and traffic purification into one framework.
+\subsection{Adversarial Machine Learning}
+Adversarial machine learning studies how small changes in input data can affect the predictions of machine learning models.
+In IoT networks, modified traffic may cause a model to incorrectly identify a device. This can affect network monitoring and security decisions.
+The research evaluates attacks in two settings:
+\begin{itemize}
+    \item \textbf{White-box attacks:} The attacker has knowledge of the model and its internal working.
+    \item \textbf{Black-box attacks:} The attacker does not directly know the target model and uses another model to create transferable changes.
+\end{itemize}
+The paper evaluates FGSM, PGD, and transfer attacks to understand how different models respond to adversarial changes.
+\subsection{Explainable Artificial Intelligence}
+Explainable Artificial Intelligence (XAI) helps users understand how a machine learning model makes its predictions.
+The research uses two explainability techniques:
+\begin{itemize}
+    \item \textbf{SHAP:} Helps identify which features have the greatest influence on model predictions.
+    \item \textbf{LIME:} Explains individual predictions by showing which features influence a particular result.
+\end{itemize}
+These techniques help researchers understand which network features become less reliable during adversarial attacks.
+\section{Methodology}
+The proposed SFA-IoT framework follows a systematic approach to evaluate attacks, understand model behavior, and improve device identification.
+The methodology includes dataset preparation, feature processing, model training, adversarial evaluation, explainability analysis, and traffic purification.
+\subsection{Dataset and Data Preprocessing}
+The study uses the UNSW IoT network traffic dataset. It contains communication data collected from IoT and non-IoT devices.
+The processed dataset contains 18 classes, including 17 IoT device classes and one additional class representing other non-IoT devices.
+Five statistical features are used for identifying devices:
+\begin{itemize}
+    \item Average Flow Volume
+    \item Average Flow Duration
+    \item Average Flow Rate
+    \item DNS Query Interval
+    \item NTP Query Interval
+\end{itemize}
+The dataset is evaluated using four time-window resolutions: 60 minutes, 30 minutes, 15 minutes, and 5 minutes.
+Before training, the data is standardized using Z-score normalization. The dataset is divided into training, validation, and testing sets in the ratio of 60\%, 20\%, and 20\%, respectively.
+\subsection{Machine Learning Models}
+Four machine learning classifiers are evaluated in the study:
+\begin{itemize}
+    \item \textbf{Deep Neural Network (DNN):} Learns patterns from data through multiple connected layers.
+    \item \textbf{Support Vector Machine (SVM):} Separates different classes using decision boundaries.
+    \item \textbf{XGBoost:} Uses a boosting technique that combines multiple decision trees to improve predictions.
+    \item \textbf{Decision Tree (DT):} Uses a tree-like structure of decisions to classify data.
+\end{itemize}
+These models are trained on network traffic features to identify IoT devices and are later evaluated under normal and adversarial conditions.
+\subsection{Proposed SFA-IoT Framework}
+SFA-IoT is a purification framework that aims to improve device identification when network traffic has been disturbed.
+The main idea behind the framework is that adversarial changes may affect certain parts of network traffic more than others. Instead of treating the entire flow as one uniform structure, the framework studies smaller segments and their relationship with the complete flow.
+The framework uses three important components:
+\begin{itemize}
+    \item \textbf{Generator:} Produces a purified version of the disturbed network traffic.
+    \item \textbf{Discriminator:} Used during training to encourage the generated traffic to remain realistic.
+    \item \textbf{Frozen Expert:} Helps preserve the device identity and maintain consistency between traffic segments and the complete flow.
+\end{itemize}
+During training, the generator learns to improve traffic quality, preserve device identity, and maintain local consistency. During deployment, only the generator is required for purification, which reduces the computational requirements.
+\subsection{Segment-to-Flow Alignment}
+Segment-to-flow alignment is the main idea of the proposed framework.
+Under normal conditions, different segments of a device's traffic generally maintain certain similarities. Adversarial changes may disturb this consistency, especially in specific parts of the flow.
+SFA-IoT attempts to restore this consistency while maintaining the device's original identity. This helps the system avoid changing important characteristics that are required for correct device identification.
+\subsection{Identity Preservation}
+The framework uses two identity constraints to preserve device characteristics.
+\begin{itemize}
+    \item \textbf{Feature-level identity:} Preserves important patterns and local characteristics of the network traffic.
+    \item \textbf{Embedding-level identity:} Preserves the overall representation of the device so that it can still be identified correctly.
+\end{itemize}
+Using both constraints helps the framework maintain the original device identity while improving the quality of the disturbed traffic.
+\subsection{Inference and Detection}
+During inference, the incoming traffic is processed by the generator to produce a purified representation.
+The purified traffic can then be passed to the device identification model. The framework also uses a detection gate that checks the difference between the original and purified traffic.
+If the difference is larger than a selected threshold, the flow may be flagged as suspicious.
+\section{Results and Discussion}
+The research evaluates the performance of the machine learning classifiers on clean data and under adversarial attacks. It also measures how well the proposed SFA-IoT framework restores the classification accuracy.
+\subsection{Baseline Model Performance}
+Under clean conditions, XGBoost achieved the highest accuracy and micro-F1 performance among the evaluated classifiers. Decision Tree followed, while SVM and DNN showed comparatively lower performance.
+Tree-based models performed well because the dataset contains a limited number of statistical features. However, good performance on normal data did not guarantee better protection against adversarial attacks.
+\subsection{Effect of Adversarial Attacks}
+The experiments showed that adversarial attacks significantly reduced the classification performance of the models.
+Accuracy reductions ranged from approximately 26\% to 92\%, depending on the model, attack, and time-window resolution.
+The study found that models with strong performance on clean data could still be highly vulnerable to adversarial changes. Decision Tree and XGBoost showed considerable vulnerability, while SVM displayed relatively better stability in some attack conditions.
+\subsection{Explainability Analysis}
+SHAP and LIME were used to understand how adversarial attacks affected the decision-making process of the models.
+The SHAP analysis showed that important network features changed in their influence on model predictions under attack. Features such as average flow volume and DNS query interval were among those affected significantly.
+The LIME analysis showed that feature rankings could change considerably between clean and adversarial samples. In some cases, the DNN model experienced changes in the rankings of up to four out of five features.
+\subsection{Performance After SFA-IoT Purification}
+The proposed SFA-IoT framework improved classification accuracy after adversarial disturbances..
+For example, Decision Tree recorded an improvement of up to 58.6\% in one evaluated setting, while SVM also showed substantial improvement under certain conditions.
+The results suggest that segment-to-flow alignment can help recover important device characteristics and improve identification after adversarial changes.
+\section{Discussion}
+The findings show that high accuracy alone is not enough to make an IoT device identification model reliable. A model may perform well on clean data but become less dependable when the input is modified.
+SFA-IoT addresses this issue by focusing on the consistency of smaller traffic segments and the overall flow. This approach helps maintain the original device identity while removing unwanted disturbances.
+The proposed framework is designed to be lightweight during deployment because only the generator is required for purification. This makes it a promising approach for IoT environments where computational resources may be limited.
+\subsection{Limitations and Future Scope}
+The research has some limitations that can be addressed in future work:
+\begin{itemize}
+    \item The experiments are based mainly on one dataset, so testing on additional IoT datasets would help verify the results.
+    \item The study uses five statistical features, and additional features may improve device identification.
+    \item More advanced adversarial attacks that are aware of the purifier.
+\end{itemize}
+Future research may also focus on detecting new device types, improving performance across different environments, and integrating the framework into real-time network management systems.
+\section{Conclusion}
+The research presents SFA-IoT, a framework designed to improve the robustness and interpretability of IoT device identification systems. Existing machine learning models can identify devices effectively under normal conditions, but adversarial attacks may significantly reduce their performance and affect the reliability of their explanations.
+The experimental results show that the framework can recover a considerable amount of classification accuracy after adversarial attacks, with improvements ranging from approximately 9\% to 40\% on average across the evaluated settings. 
+Overall, the study demonstrates that explainability and security can work together to improve IoT device identification. SFA-IoT provides a promising approach for developing more reliable, transparent, and robust IoT security systems.
+\end{document}
